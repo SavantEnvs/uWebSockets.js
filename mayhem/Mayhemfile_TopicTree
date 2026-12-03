@@ -1,0 +1,12 @@
+project: savantenvs/uWebSockets.js
+target: TopicTree
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/TopicTree/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/TopicTree
+    libfuzzer: true
+    timeout: 10
+    # largest seed in mayhem/TopicTree/testsuite is 524273 bytes, above the 8192-byte default
+    max_length: 1048576
+    dictionary: /mayhem/uWebSockets/fuzzing/TopicTree.dict

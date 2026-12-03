@@ -1,0 +1,10 @@
+project: savantenvs/uWebSockets.js
+target: QueryParser
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/QueryParser/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/QueryParser
+    libfuzzer: true
+    timeout: 10
+    dictionary: /mayhem/uWebSockets/fuzzing/QueryParser.dict

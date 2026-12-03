@@ -1,0 +1,11 @@
+project: savantenvs/uWebSockets.js
+target: PerMessageDeflate
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/PerMessageDeflate/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/PerMessageDeflate
+    libfuzzer: true
+    timeout: 10
+    # largest seed in mayhem/PerMessageDeflate/testsuite is 524314 bytes, above the 8192-byte default
+    max_length: 1048576

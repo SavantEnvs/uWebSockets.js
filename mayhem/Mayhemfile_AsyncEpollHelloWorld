@@ -1,0 +1,10 @@
+project: savantenvs/uWebSockets.js
+target: AsyncEpollHelloWorld
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/AsyncEpollHelloWorld/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/AsyncEpollHelloWorld
+    libfuzzer: true
+    timeout: 10
+    dictionary: /mayhem/uWebSockets/fuzzing/AsyncEpollHelloWorld.dict

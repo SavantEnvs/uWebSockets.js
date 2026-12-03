@@ -1,0 +1,10 @@
+project: savantenvs/uWebSockets.js
+target: EpollEchoServerPubSub
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/EpollEchoServerPubSub/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/EpollEchoServerPubSub
+    libfuzzer: true
+    timeout: 10
+    dictionary: /mayhem/uWebSockets/fuzzing/EpollEchoServerPubSub.dict

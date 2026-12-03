@@ -1,0 +1,4 @@
+# Keep .git and the uWebSockets submodule tree; drop the TLS/QUIC submodules no target builds.
+uWebSockets/uSockets/boringssl
+uWebSockets/uSockets/lsquic
+mayhem/out

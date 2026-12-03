@@ -1,0 +1,9 @@
+project: savantenvs/uWebSockets.js
+target: Http
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/Http/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/Http
+    libfuzzer: true
+    timeout: 10

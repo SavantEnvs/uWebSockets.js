@@ -1,0 +1,12 @@
+project: savantenvs/uWebSockets.js
+target: EpollEchoServer
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/EpollEchoServer/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/EpollEchoServer
+    libfuzzer: true
+    timeout: 10
+    # largest seed in mayhem/EpollEchoServer/testsuite is 131077 bytes, above the 8192-byte default
+    max_length: 262144
+    dictionary: /mayhem/uWebSockets/fuzzing/EpollEchoServer.dict
